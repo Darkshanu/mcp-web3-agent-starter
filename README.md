@@ -1,50 +1,32 @@
 # mcp-web3-agent-starter
 
-Lightweight AI Agent & MCP (Model Context Protocol) tool starter for Web3 & on-chain workflows 🤖⚡
+Lightweight Model Context Protocol (MCP) JSON-RPC 2.0 server and EVM Web3 inspection CLI in pure Python.
 
-## Overview
-`mcp-web3-agent-starter` provides a robust, lightweight foundation for building autonomous AI agents and Model Context Protocol (MCP) servers tailored for Web3 environments and on-chain interactions.
+## Features
+- **MCP Stdio Server (`--stdio`)**: Implements `initialize`, `tools/list`, and `tools/call` over JSON-RPC 2.0 for MCP-compatible clients.
+- **Live EVM JSON-RPC Tools**:
+  - `get_wallet_balance`: Queries `eth_getBalance` via public or custom `WEB3_RPC_URL`.
+  - `get_network_metrics`: Queries `eth_blockNumber` and `eth_gasPrice` in Gwei.
+- **Zero External Dependencies**: Uses Python standard library only.
 
-## MCP Integration Details
-This project implements standard Model Context Protocol (MCP) specs to expose blockchain read/write capabilities, wallet management, smart contract queries, and automated workflow triggers directly to LLM-powered agents.
+## Quick Start
 
-- **Server Architecture**: Exposes endpoints via stdio/SSE for seamless MCP client connection.
-- **Web3 Capabilities**: Supports Ethereum/EVM RPC operations, token transfers, contract interactions, and event monitoring.
-- **Security & Safety**: Encapsulates private keys securely with strict policy checks prior to transaction execution.
-
-## Tool Schema Example (Python / JSON)
-
-### JSON Tool Definition
-```json
-{
-  "name": "get_wallet_balance",
-  "description": "Fetch native or ERC-20 token balance for a specified Web3 wallet address",
-  "inputSchema": {
-    "type": "object",
-    "properties": {
-      "address": {
-        "type": "string",
-        "description": "The target Ethereum address (0x...)"
-      },
-      "token_address": {
-        "type": "string",
-        "description": "Optional ERC-20 token contract address"
-      }
-    },
-    "required": ["address"]
-  }
-}
+### CLI Mode
+```bash
+git clone https://github.com/Darkshanu/mcp-web3-agent-starter.git
+cd mcp-web3-agent-starter
+python agent.py --address 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045
 ```
 
-### Python Implementation
-```python
-from mcp.server import Server
-
-app = Server("web3-agent-starter")
-
-@app.call_tool()
-async def get_wallet_balance(name: str, arguments: dict) -> list:
-    if name == "get_wallet_balance":
-        address = arguments["address"]
-        return [{"type": "text", "text": f"Balance for {address}: 1.5 ETH"}]
+### MCP Stdio Server Mode
+```bash
+python agent.py --stdio
 ```
+
+Optional custom RPC endpoint:
+```bash
+export WEB3_RPC_URL="https://ethereum-rpc.publicnode.com"
+```
+
+## License
+MIT License — see [LICENSE](LICENSE).
